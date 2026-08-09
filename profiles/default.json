@@ -1,0 +1,71 @@
+{
+  "id": "default",
+  "name": "Default",
+  "buttons": [
+    {
+      "id": "h",
+      "name": "H",
+      "type": "text",
+      "value": "h",
+      "subtitle": "Harf"
+    },
+    {
+      "id": "copy",
+      "name": "CTRL + C",
+      "type": "hotkey",
+      "value": [
+        "CTRL",
+        "C"
+      ],
+      "subtitle": "Kopyala"
+    },
+    {
+      "id": "paste",
+      "name": "CTRL + V",
+      "type": "hotkey",
+      "value": [
+        "CTRL",
+        "V"
+      ],
+      "subtitle": "Yapıştır"
+    },
+    {
+      "id": "enter",
+      "name": "ENTER",
+      "type": "key",
+      "value": "ENTER",
+      "subtitle": "Enter"
+    },
+    {
+      "id": "alt_tab",
+      "name": "ALT + TAB",
+      "type": "hotkey",
+      "value": [
+        "ALT",
+        "TAB"
+      ],
+      "subtitle": "Görev Değiştir"
+    },
+    {
+      "id": "f5",
+      "name": "F5",
+      "type": "key",
+      "value": "F5",
+      "subtitle": "Yenile"
+    },
+    {
+      "id": "mute",
+      "name": "MİKROFON",
+      "type": "command",
+      "value": "toggle_mic",
+      "subtitle": "Aç / Kapat"
+    },
+    {
+      "id": "sound",
+      "name": "SES",
+      "type": "command",
+      "value": "toggle_sound",
+      "subtitle": "Aç / Kapat"
+    }
+  ]
+}

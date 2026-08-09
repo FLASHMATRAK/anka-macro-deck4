@@ -1,0 +1,16 @@
+{
+  "allowed_commands": {
+    "toggle_mic": [
+      "pactl",
+      "set-source-mute",
+      "@DEFAULT_SOURCE@",
+      "toggle"
+    ],
+    "toggle_sound": [
+      "pactl",
+      "set-sink-mute",
+      "@DEFAULT_SINK@",
+      "toggle"
+    ]
+  }
+}
