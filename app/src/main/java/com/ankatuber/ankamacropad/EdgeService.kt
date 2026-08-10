@@ -1,6 +1,7 @@
 package com.ankatuber.ankamacropad
 
 import android.app.*
+import androidx.compose.runtime.Composable
 import android.content.*
 import android.graphics.PixelFormat
 import android.os.*
