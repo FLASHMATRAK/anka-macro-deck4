@@ -463,7 +463,6 @@ private fun ButtonGrid(
 
         modifier = Modifier
     .fillMaxWidth()
-    .weight(1f, fill = true)
     .padding(12.dp),
 
         contentPadding = PaddingValues(6.dp),
