@@ -54,9 +54,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
-private val AnkaGold = Color(0xFFFFB300)
-private val AnkaOrange = Color(0xFFFF6D00)
-private val AnkaRed = Color(0xFFFF2D20)
 
 @Composable
 fun AnkaApp(
