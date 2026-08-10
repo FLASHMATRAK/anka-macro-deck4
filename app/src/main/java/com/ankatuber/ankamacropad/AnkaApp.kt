@@ -502,7 +502,7 @@ private fun ButtonGrid(
 
                 MacroCard(
                     button = newButton,
-                    editMode = false,
+                    editMode = true,
                     onPress = {},
                     onEdit = {
                         onAdd()
