@@ -462,9 +462,9 @@ private fun ButtonGrid(
         columns = GridCells.Fixed(3),
 
         modifier = Modifier
-            .fillMaxWidth()
-            .weight(1f)
-            .padding(12.dp),
+    .fillMaxWidth()
+    .weight(1f, fill = true)
+    .padding(12.dp),
 
         contentPadding = PaddingValues(6.dp),
 
