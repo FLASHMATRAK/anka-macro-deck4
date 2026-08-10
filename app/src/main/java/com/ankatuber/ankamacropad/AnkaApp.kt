@@ -717,7 +717,53 @@ private fun ProfilesScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
 
-        items(profiles) { profile ->
+       items(
+    count = profiles.size,
+    key = { index -> profiles[index].id }
+) { index ->
+
+    val profile = profiles[index]
+
+    Card(
+        onClick = {
+            onSelect(profile.id)
+        },
+
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFF14100C)
+        ),
+
+        border = if (profile.id == selected) {
+            BorderStroke(1.dp, AnkaOrange)
+        } else {
+            null
+        }
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(18.dp),
+
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.Folder,
+                contentDescription = null,
+                tint = AnkaOrange
+            )
+
+            Spacer(
+                modifier = Modifier.width(14.dp)
+            )
+
+            Text(
+                text = profile.name,
+                color = Color.White,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+    }
+}
 
             Card(
                 onClick = {
