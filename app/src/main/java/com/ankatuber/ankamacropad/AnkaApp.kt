@@ -709,10 +709,10 @@ private fun ProfilesScreen(
     onSelect: (String) -> Unit
 ) {
     LazyColumn(
-        modifier = Modifier
-            .fillMaxWidth()
-            .weight(1f)
-            .padding(18.dp),
+    modifier = Modifier
+        .fillMaxWidth()
+        .weight(1f, fill = true)
+        .padding(18.dp),
 
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
