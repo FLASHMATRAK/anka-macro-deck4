@@ -759,4 +759,271 @@ private fun ProfilesScreen(
         }
     }
 }
-            
+@Composable
+private fun SettingsDialog(
+    config: ConnectionConfig,
+    onDismiss: () -> Unit,
+    onSave: (ConnectionConfig) -> Unit,
+    onStartEdge: () -> Unit
+) {
+    var host by remember { mutableStateOf(config.host) }
+    var port by remember { mutableStateOf(config.port.toString()) }
+    var mode by remember { mutableStateOf(config.mode) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF120D08),
+
+        title = {
+            Text(
+                text = "Bağlantı",
+                color = AnkaGold
+            )
+        },
+
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    SegmentedButton(
+                        selected = mode == "wifi",
+                        onClick = { mode = "wifi" },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = 0,
+                            count = 2
+                        )
+                    ) {
+                        Text("Wi-Fi")
+                    }
+
+                    SegmentedButton(
+                        selected = mode == "usb",
+                        onClick = { mode = "usb" },
+                        shape = SegmentedButtonDefaults.itemShape(
+                            index = 1,
+                            count = 2
+                        )
+                    ) {
+                        Text("USB")
+                    }
+                }
+
+                OutlinedTextField(
+                    value = host,
+                    onValueChange = { host = it },
+                    label = { Text("PC IP") }
+                )
+
+                OutlinedTextField(
+                    value = port,
+                    onValueChange = { port = it },
+                    label = { Text("Port") }
+                )
+
+                Text(
+                    text = if (mode == "usb") {
+                        "USB için: adb reverse tcp:5000 tcp:5000"
+                    } else {
+                        "PC ve telefon aynı yerel ağda olmalı."
+                    },
+                    color = Color.LightGray,
+                    fontSize = 12.sp
+                )
+
+                Button(
+                    onClick = onStartEdge,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AnkaOrange
+                    )
+                ) {
+                    Text(
+                        text = "Edge Paneli Başlat",
+                        color = Color.Black
+                    )
+                }
+            }
+        },
+
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onSave(
+                        ConnectionConfig(
+                            host = host,
+                            port = port.toIntOrNull() ?: 5000,
+                            mode = mode
+                        )
+                    )
+                }
+            ) {
+                Text(
+                    text = "Kaydet",
+                    color = AnkaGold
+                )
+            }
+        },
+
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(
+                    text = "Kapat",
+                    color = Color.White
+                )
+            }
+        }
+    )
+}
+
+
+@Composable
+private fun ButtonEditorDialog(
+    existing: MacroButton?,
+    onDismiss: () -> Unit,
+    onSave: (MacroButton) -> Unit
+) {
+    var name by remember {
+        mutableStateOf(existing?.name ?: "")
+    }
+
+    var type by remember {
+        mutableStateOf(existing?.type ?: "text")
+    }
+
+    var value by remember {
+        mutableStateOf(
+            when (val current = existing?.value) {
+                is List<*> -> current.joinToString(",")
+                null -> ""
+                else -> current.toString()
+            }
+        )
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = Color(0xFF120D08),
+
+        title = {
+            Text(
+                text = if (existing == null) {
+                    "Yeni Tuş"
+                } else {
+                    "Tuşu Düzenle"
+                },
+                color = AnkaGold
+            )
+        },
+
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Görünen ad") }
+                )
+
+                Text(
+                    text = "Tür",
+                    color = AnkaGold
+                )
+
+                Row(
+                    modifier = Modifier.horizontalScroll(
+                        rememberScrollState()
+                    )
+                ) {
+                    listOf(
+                        "text",
+                        "key",
+                        "hotkey",
+                        "command"
+                    ).forEach { actionType ->
+
+                        FilterChip(
+                            selected = type == actionType,
+                            onClick = {
+                                type = actionType
+                            },
+                            label = {
+                                Text(actionType)
+                            },
+                            modifier = Modifier.padding(end = 5.dp)
+                        )
+                    }
+                }
+
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = { value = it },
+                    label = {
+                        Text(
+                            if (type == "hotkey") {
+                                "Kısayol: CTRL,C"
+                            } else {
+                                "Değer"
+                            }
+                        )
+                    }
+                )
+            }
+        },
+
+        confirmButton = {
+            Button(
+                onClick = {
+
+                    val parsedValue: Any =
+                        if (type == "hotkey") {
+                            value
+                                .split(",")
+                                .map { it.trim().uppercase() }
+                        } else {
+                            value
+                        }
+
+                    val newButton = MacroButton(
+                        id = existing?.id
+                            ?: UUID.randomUUID().toString(),
+
+                        name = name.ifBlank {
+                            value.ifBlank { "Yeni Tuş" }
+                        },
+
+                        type = type,
+
+                        value = parsedValue,
+
+                        icon = existing?.icon,
+
+                        subtitle = existing?.subtitle
+                    )
+
+                    onSave(newButton)
+                },
+
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = AnkaOrange
+                )
+            ) {
+                Text(
+                    text = "Kaydet",
+                    color = Color.Black
+                )
+            }
+        },
+
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("İptal")
+            }
+        }
+    )
+}
